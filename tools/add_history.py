@@ -25,7 +25,7 @@ rep(A,'$("reveal").onclick=function(){guess=parseFloat($("g").value);show("recei
 rep(A,'if(m||s)history.replaceState(null,"",location.pathname+location.search)}','''var t=/^#(finish|history|tags|new)$/.exec(location.hash);
  if(t){if(t[1]==="finish")$("finish").onclick();else if(t[1]==="new")pick(shop.id);else if(t[1]==="history"){renderHistory();show("history")}else{renderTags();show("tags")}}
  if(m||s||t)history.replaceState(null,"",location.pathname+location.search)}''')
-new='''var logged=false,HK="froyo-history-v1",BK="froyo-base-v1",DEFAULT_BASE="https://claude.ai/artifact/VDCjEcoYcQ9iR5Ea4FvjKS";
+new='''var logged=false,HK="froyo-history-v1",BK="froyo-base-v1",DEFAULT_BASE="https://emilycmartin.github.io/froyo_prototype/";
 function hist(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}}
 function logCup(){if(logged||!cup.length)return;logged=true;var r=res(),top=cup.filter(function(c){return!c.base&&c.oz}).reduce(function(a,c){return a+c.oz},0),h=hist();
  h.unshift({t:Date.now(),shop:shop.id,size:sizeId,n:cup.length,total:Math.round(r.total*100)/100,oz:r.oz,top:r.oz?top/r.oz:null,guess:(guess!==null&&!isNaN(guess))?guess:null});
