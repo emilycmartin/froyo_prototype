@@ -7,9 +7,9 @@ function res(){return Engine.price(shop,cup,sizeId)}
 function draw(){var r=res();
  $("total").innerHTML=listen?"$•••<span>listening…</span>":money(r.total)+"<span>"+(r.oz!==null?r.oz.toFixed(1)+" oz":(cup.length?"priced by size":"add a base"))+"</span>";
  $("cup").innerHTML=cup.length?cup.map(function(c){return"<li>"+c.name+(listen||c.oz==null?"":" · "+c.oz.toFixed(1)+" oz")+"</li>"}).join(""):"<li>Empty cup. Tap something to add it.</li>";
- $("dot").style.bottom=Math.min(1,Math.log(Engine.freq(r.total)/220)/Math.log(8))*194+"px";
+ $("dot").style.bottom=Math.min(1,Math.log(Engine.freq(r.total)/Engine.BASE)/Engine.RANGE)*194+"px";
  drawCup()}
-function ladder(){var s="";[0,8,16,24].forEach(function(d){var b=Math.min(1,Math.log(Engine.freq(d)/220)/Math.log(8))*194;s+='<i style="bottom:'+b+'px"></i><small style="bottom:'+(b-6)+'px">'+(d?"$"+d:"low")+"</small>"});$("ladder").insertAdjacentHTML("afterbegin",s)}
+function ladder(){var s="";[0,8,16,24].forEach(function(d){var b=Math.min(1,Math.log(Engine.freq(d)/Engine.BASE)/Engine.RANGE)*194;s+='<i style="bottom:'+b+'px"></i><small style="bottom:'+(b-6)+'px">'+(d?"$"+d:"low")+"</small>"});$("ladder").insertAdjacentHTML("afterbegin",s)}
 function chips(id,list,cur,fn){$(id).innerHTML=list.map(function(x){return'<button class="chip" data-k="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+"</button>"}).join("");$(id).onclick=function(e){var b=e.target.closest(".chip");if(b)fn(b.dataset.k)}}
 function sizeChips(){chips("sizes",shop.pricing.sizes.map(function(z){return[z.id,z.name+" "+money(z.price)]}),sizeId,setSize)}
 function pick(id,quiet){shop=DATA.shops[id];cup=[];guess=null;logged=false;window.CUP_ART=shop.art;
@@ -42,6 +42,7 @@ function route(){var m=/^#add-([a-z0-9]+)-([a-z0-9-]+)$/.exec(location.hash),s=/
  if(t){if(t[1]==="finish")$("finish").onclick();else if(t[1]==="new")pick(shop.id);else if(t[1]==="history"){renderHistory();show("history")}else{renderTags();show("tags")}}
  if(m||s||t)history.replaceState(null,"",location.pathname+location.search)}
 var logged=false,HK="froyo-history-v1",BK="froyo-base-v1",DEFAULT_BASE="https://emilycmartin.github.io/froyo_prototype/";
+function pageBase(){var h=location.hostname||"";return(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(h))?location.origin+location.pathname:DEFAULT_BASE}
 function hist(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}}
 function logCup(){if(logged||!cup.length)return;logged=true;var r=res(),top=cup.filter(function(c){return!c.base&&c.oz}).reduce(function(a,c){return a+c.oz},0),h=hist();
  h.unshift({t:Date.now(),shop:shop.id,size:sizeId,n:cup.length,total:Math.round(r.total*100)/100,oz:r.oz,top:r.oz?top/r.oz:null,guess:(guess!==null&&!isNaN(guess))?guess:null});
@@ -53,25 +54,27 @@ function renderHistory(){var h=hist(),st=$("hstats"),L=$("hlist");
  st.innerHTML="<b>"+h.length+" cup"+(h.length>1?"s":"")+"</b> · "+money(sum)+" total · "+money(sum/h.length)+" average<br>Most visited: "+DATA.shops[fav].name+(ts.length?"<br>Average toppings share: "+Math.round(ts.reduce(function(a,c){return a+c.top},0)/ts.length*100)+"% of weight":"")+(g.length?"<br>Average guess miss: "+money(g.reduce(function(a,c){return a+Math.abs(c.guess-c.total)},0)/g.length):"");
  var mx=Math.max.apply(null,h.map(function(c){return c.total}))||1;
  L.innerHTML=h.slice(0,12).map(function(c){return'<div class="hrow"><span>'+new Date(c.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" · "+DATA.shops[c.shop].name+'</span><span class="bar"><i style="width:'+Math.round(c.total/mx*100)+'%"></i></span><b>'+money(c.total)+"</b></div>"}).join("")}
-function renderTags(){var b=($("base").value||DEFAULT_BASE).replace(/#.*$/,"").trim(),rows=[["Select "+shop.name,"#shop-"+shop.id]].concat(shop.items.map(function(it){return[(it.kind==="base"?"Base: ":"")+it.name,"#add-"+shop.id+"-"+it.id]}),[["Finish cup","#finish"],["New cup","#new"]]);
- try{localStorage.setItem(BK,b)}catch(e){}
+function renderTags(){var b=($("base").value||pageBase()).replace(/#.*$/,"").trim(),rows=[["Select "+shop.name,"#shop-"+shop.id]].concat(shop.items.map(function(it){return[(it.kind==="base"?"Base: ":"")+it.name,"#add-"+shop.id+"-"+it.id]}),[["Finish cup","#finish"],["New cup","#new"]]);
  $("tlist").innerHTML=rows.map(function(r){return'<div class="trow"><b>'+r[0]+'</b><input readonly value="'+b+r[1]+'" aria-label="Link for '+r[0]+'"><button class="ghost">Copy</button></div>'}).join("")}
 function start(){ladder();
  $("bHist").onclick=function(){renderHistory();show("history")};$("bTags").onclick=function(){renderTags();show("tags")};
  $("hback").onclick=$("tback").onclick=function(){show("build")};
  $("hclear").onclick=function(){if(this.dataset.s){try{localStorage.removeItem(HK)}catch(e){}this.dataset.s="";this.textContent="Clear history";renderHistory()}else{this.dataset.s="1";this.textContent="Tap again to confirm"}};
- var sb=null;try{sb=localStorage.getItem(BK)}catch(e){}$("base").value=sb||DEFAULT_BASE;$("base").oninput=renderTags;
+ var sb=null;try{sb=JSON.parse(localStorage.getItem(BK))}catch(e){}$("base").value=(sb&&sb.v&&sb.d===pageBase())?sb.v:pageBase();
+ $("base").oninput=function(){try{localStorage.setItem(BK,JSON.stringify({v:this.value,d:pageBase()}))}catch(e){}renderTags()};
+ $("breset").onclick=function(){try{localStorage.removeItem(BK)}catch(e){}$("base").value=pageBase();renderTags()};
  $("tlist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.previousElementSibling;try{navigator.clipboard.writeText(i.value)}catch(x){i.select();document.execCommand("copy")}b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)});
  $("items").addEventListener("click",function(e){var b=e.target.closest(".add");if(b)add(b.dataset.id)});
  $("listen").onclick=function(){listen=!listen;this.setAttribute("aria-pressed",listen);draw();save()};
  $("sound").onclick=function(){soundOn=!soundOn;this.setAttribute("aria-pressed",soundOn);this.textContent=soundOn?"Sound on":"Sound off"};
  $("undo").onclick=function(){if(!cup.length)return;var b=res().total;cup.pop();Engine.blip(Engine.freq(b),Engine.freq(res().total),soundOn);draw();save()};
- $("replay").onclick=function(){Engine.blip(220,Engine.freq(res().total),soundOn)};
+ $("replay").onclick=function(){Engine.blip(Engine.BASE,Engine.freq(res().total),soundOn)};
  $("finish").onclick=function(){if(!cup.length)return;if(listen){show("guess");$("g").focus()}else{guess=null;logCup();show("receipt");tab(true)}};
  $("reveal").onclick=function(){guess=parseFloat($("g").value);logCup();show("receipt");tab(true)};
  $("tPlain").onclick=function(){tab(false)};$("tData").onclick=function(){tab(true)};
  $("again").onclick=function(){$("g").value="";pick(shop.id)};
- document.addEventListener("pointerdown",function(){Engine.ensure();$("unlock").classList.add("hide")},{once:true});
+ ["touchend","click","pointerdown"].forEach(function(ev){document.addEventListener(ev,function(){Engine.ensure();$("unlock").classList.add("hide")},{passive:true})});
+ $("tsound").onclick=function(){Engine.blip(Engine.BASE,Engine.BASE*2,true);$("astate").textContent="Audio: starting…";setTimeout(function(){$("astate").textContent="Audio: "+Engine.state()+(navigator.audioSession?" (session "+navigator.audioSession.type+")":"")},500)};
  window.addEventListener("hashchange",route);
  var saved=null;try{saved=JSON.parse(localStorage.getItem("froyo-cup-v1"))}catch(e){}
  if(saved&&DATA.shops[saved.shop]){pick(saved.shop,true);listen=!!saved.listen;$("listen").setAttribute("aria-pressed",listen);if(saved.size&&shop.pricing.sizes){sizeId=saved.size;sizeChips()}(saved.ids||[]).forEach(function(i){add(i,true)});logged=!!saved.done}else pick("mimis",true);

@@ -65,7 +65,8 @@ input[type=url],.trow input{font:13px ui-monospace,Menlo,Consolas,monospace;widt
 <div class="row"><button class="chip" id="bHist">History</button><button class="chip" id="bTags">NFC tags</button></div>
 <section id="build">
 <div class="row" id="sizes" role="group" aria-label="Choose a size"></div>
-<div class="row"><button class="chip" id="listen" aria-pressed="false">Listen mode (hide price)</button><button class="chip" id="sound" aria-pressed="true">Sound on</button></div>
+<div class="row"><button class="chip" id="listen" aria-pressed="false">Listen mode (hide price)</button><button class="chip" id="sound" aria-pressed="true">Sound on</button><button class="chip" id="tsound">Test sound</button></div>
+<p class="note" id="astate"></p>
 <p class="note hide" id="unlock">Tap anywhere to turn sound on.</p>
 <div class="stage">
 <div class="ladder" id="ladder" aria-hidden="true"><div class="dot" id="dot" style="bottom:0"></div></div>
@@ -94,9 +95,9 @@ input[type=url],.trow input{font:13px ui-monospace,Menlo,Consolas,monospace;widt
 <div id="hstats" class="stage" style="display:block;line-height:1.7"></div><div id="hlist"></div>
 <div class="row" style="margin-top:14px"><button class="ghost" id="hback">Back to cup</button><button class="ghost" id="hclear">Clear history</button></div></section>
 <section id="tags" class="hide"><h1 style="font-size:24px">NFC tag links</h1>
-<p class="sub">Write one link per sticker. The page link below must open on your phone. Links are for the shop currently selected.</p>
+<p class="sub">Write one link per sticker. The page link fills in from the address this page is served from. Edit it only if your phone needs a different address. Links are for the shop currently selected.</p>
 <label for="base" class="note">Page link</label><input id="base" type="url" autocapitalize="off" spellcheck="false"><div id="tlist"></div>
-<div class="row" style="margin-top:14px"><button class="ghost" id="tback">Back to cup</button></div></section>
+<div class="row" style="margin-top:14px"><button class="ghost" id="tback">Back to cup</button><button class="ghost" id="breset">Reset link to this page</button></div></section>
 <p class="note" id="err"></p>
 </main>
 <script src="src/engine.js"></script>
