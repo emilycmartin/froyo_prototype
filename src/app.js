@@ -8,6 +8,8 @@ function draw(){var r=res();
  $("total").innerHTML=listen?"$•••<span>listening…</span>":money(r.total)+"<span>"+(r.oz!==null?r.oz.toFixed(1)+" oz":(cup.length?"priced by size":"add a base"))+"</span>";
  $("cup").innerHTML=cup.length?cup.map(function(c){return"<li>"+c.name+(listen||c.oz==null?"":" · "+c.oz.toFixed(1)+" oz")+"</li>"}).join(""):"<li>Empty cup. Tap something to add it.</li>";
  $("dot").style.bottom=Math.min(1,Math.log(Engine.freq(r.total)/Engine.BASE)/Engine.RANGE)*194+"px";
+ $("ladder").style.visibility=listen?"hidden":"visible";
+ $("ladder").setAttribute("aria-hidden",listen?"true":"false");
  drawCup()}
 function ladder(){var s="";[0,8,16,24].forEach(function(d){var b=Math.min(1,Math.log(Engine.freq(d)/Engine.BASE)/Engine.RANGE)*194;s+='<i style="bottom:'+b+'px"></i><small style="bottom:'+(b-6)+'px">'+(d?"$"+d:"low")+"</small>"});$("ladder").insertAdjacentHTML("afterbegin",s)}
 function chips(id,list,cur,fn){$(id).innerHTML=list.map(function(x){return'<button class="chip" data-k="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+"</button>"}).join("");$(id).onclick=function(e){var b=e.target.closest(".chip");if(b)fn(b.dataset.k)}}
@@ -76,7 +78,7 @@ function start(){ladder();
  ["touchend","click","pointerdown"].forEach(function(ev){document.addEventListener(ev,function(){Engine.ensure();$("unlock").classList.add("hide")},{passive:true})});
  window.addEventListener("hashchange",route);
  var saved=null;try{saved=JSON.parse(localStorage.getItem("froyo-cup-v1"))}catch(e){}
- if(saved&&DATA.shops[saved.shop]){pick(saved.shop,true);listen=!!saved.listen;$("listen").setAttribute("aria-pressed",listen);if(saved.size&&shop.pricing.sizes){sizeId=saved.size;sizeChips()}(saved.ids||[]).forEach(function(i){add(i,true)});logged=!!saved.done}else pick("mimis",true);
+ if(saved&&DATA.shops[saved.shop]){pick(saved.shop,true);listen=!!saved.listen;$("listen").setAttribute("aria-pressed",listen);if(saved.size&&shop.pricing.sizes){sizeId=saved.size;sizeChips()}(saved.ids||[]).forEach(function(i){add(i,true)});logged=!!saved.done;draw()}else pick("mimis",true);
  route()}
 function load(){if(window.FROYO_DATA){DATA=window.FROYO_DATA;start();return}
  fetch("data/index.json").then(function(r){return r.json()}).then(function(ids){DATA={shops:{}};return Promise.all(ids.map(function(i){return fetch("data/shops/"+i+".json").then(function(r){return r.json()}).then(function(s){DATA.shops[i]=s})}))})
