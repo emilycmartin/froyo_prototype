@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tap, Hear, Read: Froyo Cup Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f4f1;--surface:#fff;--text:#1d201b;--muted:#5d6358;--line:#d9dcd3;--accent:#8fae6a;--ink:#25331a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141612;--surface:#1d201b;--text:#eef0ea;--muted:#a2a898;--line:#33382f;--accent:#9fbd7a;--ink:#16200e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141612;--surface:#1d201b;--text:#eef0ea;--muted:#a2a898;--line:#33382f;--accent:#9fbd7a;--ink:#16200e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 'Bricolage Grotesque',system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
+.stage{display:grid;grid-template-columns:72px 1fr;gap:16px;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ladder{position:relative;height:210px;border-left:2px solid var(--line);margin-left:20px}
+.ladder i{position:absolute;left:0;width:10px;border-top:1px solid var(--line)}
+.dot{position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--text);transition:bottom .35s}
+.ladder small{position:absolute;left:18px;font-size:11px;color:var(--muted)}
+.read{font-size:40px;font-weight:800;line-height:1}
+.read span{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
+ul.cup{list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:var(--muted);min-height:44px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+.add{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px;min-height:56px;text-align:left}
+.add b{display:block}.add small{color:var(--muted)}
+.add:active{background:var(--accent);color:var(--ink)}
+.main{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:17px}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+.hide{display:none}
+.tabs{display:flex;gap:8px;margin:8px 0 14px}
+.paper{background:var(--surface);border:1px solid var(--line);padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6}
+.paper hr{border:0;border-top:1px dashed var(--muted);margin:10px 0}
+.paper .l{display:flex;justify-content:space-between;gap:12px}
+.paper .n{color:var(--muted);font-size:12px}
+input[type=number]{font:inherit;font-size:24px;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+#cupsvg{display:block;width:100%;max-width:240px;margin:0 auto 6px}
+.drop{animation:drop .45s ease-out}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}}
+
+#shops,#sizes{margin:8px 0}
+.hrow{display:grid;grid-template-columns:1fr 90px auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bar{display:block;height:10px;background:var(--line);border-radius:5px}.bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.trow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+input[type=url],.trow input{font:13px ui-monospace,Menlo,Consolas,monospace;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Froyo cup</h1>
+<p class="sub" id="blurb"></p>
+<div class="row" id="shops" role="group" aria-label="Choose a shop"></div>
+<div class="row"><button class="chip" id="bHist">History</button><button class="chip" id="bTags">NFC tags</button></div>
+<section id="build">
+<div class="row" id="sizes" role="group" aria-label="Choose a size"></div>
+<div class="row"><button class="chip" id="listen" aria-pressed="false">Listen mode (hide price)</button><button class="chip" id="sound" aria-pressed="true">Sound on</button></div>
+<p class="note hide" id="unlock">Tap anywhere to turn sound on.</p>
+<div class="stage">
+<div class="ladder" id="ladder" aria-hidden="true"><div class="dot" id="dot" style="bottom:0"></div></div>
+<div>
+<svg id="cupsvg" viewBox="0 0 240 300" role="img" aria-label="Empty cup"></svg>
+<div class="read" id="total" aria-live="polite">$0.00<span>0.0 oz</span></div>
+<ul class="cup" id="cup"><li>Empty cup. Tap something to add it.</li></ul>
+</div></div>
+<div class="grid" id="items"></div>
+<div class="row" style="margin-bottom:12px"><button class="ghost" id="undo">Undo last</button><button class="ghost" id="replay">Replay tone</button></div>
+<button class="main" id="finish">Finish cup</button>
+</section>
+<section id="guess" class="hide">
+<h1 style="font-size:24px">What did that cost?</h1>
+<p class="sub">You listened without the price. Guess the total before the receipt.</p>
+<input id="g" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Your guess in dollars">
+<div class="row" style="margin-top:14px"><button class="main" id="reveal" style="flex:1">Show receipt</button></div>
+</section>
+<section id="receipt" class="hide">
+<div class="tabs"><button class="chip" id="tPlain" aria-pressed="false">Plain receipt</button><button class="chip" id="tData" aria-pressed="true">Data receipt</button></div>
+<div class="paper" id="paper"></div>
+<p class="note">Item weights are assumed. Prices and comparisons come from press, reviews and user reports and are not yet verified (* = derived). Nutrition shows only what a brand has published.</p>
+<button class="main" id="again" style="margin-top:14px">Build another cup</button>
+</section>
+<section id="history" class="hide"><h1 style="font-size:24px">Cup history</h1>
+<div id="hstats" class="stage" style="display:block;line-height:1.7"></div><div id="hlist"></div>
+<div class="row" style="margin-top:14px"><button class="ghost" id="hback">Back to cup</button><button class="ghost" id="hclear">Clear history</button></div></section>
+<section id="tags" class="hide"><h1 style="font-size:24px">NFC tag links</h1>
+<p class="sub">Write one link per sticker. The page link below must open on your phone. Links are for the shop currently selected.</p>
+<label for="base" class="note">Page link</label><input id="base" type="url" autocapitalize="off" spellcheck="false"><div id="tlist"></div>
+<div class="row" style="margin-top:14px"><button class="ghost" id="tback">Back to cup</button></div></section>
+<p class="note" id="err"></p>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/art.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

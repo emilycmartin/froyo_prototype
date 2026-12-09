@@ -1,0 +1,141 @@
+{
+ "name": "16 Handles",
+ "blurb": "Self-serve, $0.72 per ounce for vanilla (user-reported). Topping nutrition is from the brand’s PDF.",
+ "art": {
+  "style": "16handles",
+  "body": "#d81b78",
+  "rim": "#ffffff",
+  "stroke": "#a8105a"
+ },
+ "pricing": {
+  "model": "byWeight",
+  "rate": 0.72,
+  "grade": "C",
+  "verified": false,
+  "src": "S21",
+  "note": "vanilla, self-serve; unconfirmed whether toppings use the same rate"
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Vanilla froyo",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   },
+   "oz": 2,
+   "g": "D"
+  },
+  {
+   "id": "cookie-dough",
+   "kind": "topping",
+   "name": "Chocolate chunk cookie dough",
+   "look": {
+    "shape": "chunk",
+    "color": "#9a6a42"
+   },
+   "oz": 0.6,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 136,
+    "sugarGPerOz": 10,
+    "proteinGPerOz": 1,
+    "grade": "B",
+    "src": "S20"
+   }
+  },
+  {
+   "id": "cinnamon-toast",
+   "kind": "topping",
+   "name": "Cinnamon Toast Crunch",
+   "look": {
+    "shape": "flake",
+    "color": "#c9893a"
+   },
+   "oz": 0.4,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 119,
+    "sugarGPerOz": 9,
+    "proteinGPerOz": 1,
+    "grade": "B",
+    "src": "S20"
+   }
+  },
+  {
+   "id": "cocoa-puffs",
+   "kind": "topping",
+   "name": "Cocoa Puffs",
+   "look": {
+    "shape": "flake",
+    "color": "#5a3a22"
+   },
+   "oz": 0.4,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 105,
+    "sugarGPerOz": 9,
+    "proteinGPerOz": 1,
+    "grade": "B",
+    "src": "S20"
+   }
+  },
+  {
+   "id": "almonds",
+   "kind": "topping",
+   "name": "Chopped almonds",
+   "look": {
+    "shape": "crumble",
+    "color": "#c9a36b"
+   },
+   "oz": 0.4,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 160,
+    "sugarGPerOz": 1,
+    "proteinGPerOz": 6,
+    "grade": "B",
+    "src": "S20"
+   }
+  },
+  {
+   "id": "reeses-pieces",
+   "kind": "topping",
+   "name": "Reese’s Pieces",
+   "look": {
+    "shape": "round",
+    "color": "#e08a1e"
+   },
+   "oz": 0.5,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 139,
+    "sugarGPerOz": 15,
+    "proteinGPerOz": 3,
+    "grade": "B",
+    "src": "S20"
+   }
+  },
+  {
+   "id": "fruit-snacks",
+   "kind": "topping",
+   "name": "Welch’s fruit snacks",
+   "look": {
+    "shape": "round",
+    "color": "#8a3b8f"
+   },
+   "oz": 0.5,
+   "g": "D",
+   "nutrition": {
+    "kcalPerOz": 92,
+    "sugarGPerOz": 13,
+    "proteinGPerOz": 1,
+    "grade": "B",
+    "src": "S20"
+   }
+  }
+ ],
+ "id": "16handles",
+ "schema": 1
+}

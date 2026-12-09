@@ -1,0 +1,68 @@
+{
+ "name": "Culture",
+ "blurb": "Staff-built. Small from $5.50; topping price is inferred.",
+ "art": {
+  "style": "culture"
+ },
+ "pricing": {
+  "model": "bySize",
+  "grade": "D",
+  "verified": false,
+  "src": "S05",
+  "extraTopping": 2.5,
+  "sizes": [
+   {
+    "id": "s",
+    "name": "Small",
+    "price": 5.5,
+    "toppingsIncluded": 0
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Greek yogurt",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   }
+  },
+  {
+   "id": "honey",
+   "kind": "topping",
+   "name": "Honey",
+   "look": {
+    "shape": "drip",
+    "color": "#e0a21a"
+   },
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "berries",
+   "kind": "topping",
+   "name": "Berries",
+   "look": {
+    "shape": "round",
+    "color": "#b3274b"
+   },
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "walnuts",
+   "kind": "topping",
+   "name": "Walnuts",
+   "look": {
+    "shape": "crumble",
+    "color": "#a67c52"
+   },
+   "placeholder": true,
+   "g": "D"
+  }
+ ],
+ "id": "culture",
+ "schema": 1
+}

@@ -1,0 +1,77 @@
+{
+ "name": "Go Greek",
+ "blurb": "Self-serve, $1.35 per ounce. Menu items are placeholders.",
+ "art": {
+  "style": "gogreek"
+ },
+ "pricing": {
+  "model": "byWeight",
+  "rate": 1.35,
+  "grade": "C",
+  "verified": false,
+  "src": "S00"
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Greek yogurt",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   },
+   "oz": 2,
+   "g": "D"
+  },
+  {
+   "id": "honey",
+   "kind": "topping",
+   "name": "Honey drizzle",
+   "look": {
+    "shape": "drip",
+    "color": "#e0a21a"
+   },
+   "oz": 0.3,
+   "g": "D",
+   "placeholder": true
+  },
+  {
+   "id": "berries",
+   "kind": "topping",
+   "name": "Berries",
+   "look": {
+    "shape": "round",
+    "color": "#b3274b"
+   },
+   "oz": 0.7,
+   "g": "D",
+   "placeholder": true
+  },
+  {
+   "id": "granola",
+   "kind": "topping",
+   "name": "Granola",
+   "look": {
+    "shape": "flake",
+    "color": "#b98a4a"
+   },
+   "oz": 0.5,
+   "g": "D",
+   "placeholder": true
+  },
+  {
+   "id": "pistachios",
+   "kind": "topping",
+   "name": "Pistachios",
+   "look": {
+    "shape": "crumble",
+    "color": "#8aa04a"
+   },
+   "oz": 0.4,
+   "g": "D",
+   "placeholder": true
+  }
+ ],
+ "id": "gogreek",
+ "schema": 1
+}

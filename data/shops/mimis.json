@@ -1,0 +1,84 @@
+{
+ "name": "Mimi’s",
+ "blurb": "Self-serve, $1.20 per ounce.",
+ "art": {
+  "style": "mimis"
+ },
+ "pricing": {
+  "model": "byWeight",
+  "rate": 1.2,
+  "grade": "C",
+  "verified": false,
+  "src": "S00"
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Greek yogurt scoop",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   },
+   "oz": 2,
+   "g": "D"
+  },
+  {
+   "id": "pistachio",
+   "kind": "topping",
+   "name": "Pistachio sauce",
+   "look": {
+    "shape": "drizzle",
+    "color": "#7f9f3a"
+   },
+   "oz": 0.4,
+   "g": "D"
+  },
+  {
+   "id": "baklava",
+   "kind": "topping",
+   "name": "Baklava crumble",
+   "look": {
+    "shape": "crumble",
+    "color": "#c98f2e"
+   },
+   "oz": 0.5,
+   "g": "D"
+  },
+  {
+   "id": "cookie-dough",
+   "kind": "topping",
+   "name": "Cookie dough",
+   "look": {
+    "shape": "chunk",
+    "color": "#9a6a42"
+   },
+   "oz": 0.6,
+   "g": "D"
+  },
+  {
+   "id": "berries",
+   "kind": "topping",
+   "name": "Berries",
+   "look": {
+    "shape": "round",
+    "color": "#b3274b"
+   },
+   "oz": 0.7,
+   "g": "D"
+  },
+  {
+   "id": "honey",
+   "kind": "topping",
+   "name": "Honey drizzle",
+   "look": {
+    "shape": "drip",
+    "color": "#e0a21a"
+   },
+   "oz": 0.3,
+   "g": "D"
+  }
+ ],
+ "id": "mimis",
+ "schema": 1
+}

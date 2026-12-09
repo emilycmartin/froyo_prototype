@@ -1,0 +1,83 @@
+{
+ "name": "Birdie’s",
+ "blurb": "Staff-built. Small $8, medium $10, large $12, one topping included. Extras use the $2.00 midpoint of $1.50–$2.50.",
+ "art": {
+  "style": "birdies",
+  "body": "#b9cdd6",
+  "rim": "#b9cdd6",
+  "stroke": "#8aa3ae"
+ },
+ "pricing": {
+  "model": "bySize",
+  "grade": "C",
+  "verified": false,
+  "src": "S00",
+  "extraTopping": 2.0,
+  "sizes": [
+   {
+    "id": "s",
+    "name": "Small",
+    "price": 8,
+    "toppingsIncluded": 1
+   },
+   {
+    "id": "m",
+    "name": "Medium",
+    "price": 10,
+    "toppingsIncluded": 1
+   },
+   {
+    "id": "l",
+    "name": "Large",
+    "price": 12,
+    "toppingsIncluded": 1
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Tart yogurt",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   }
+  },
+  {
+   "id": "cookie-dough",
+   "kind": "topping",
+   "name": "Cookie dough",
+   "look": {
+    "shape": "chunk",
+    "color": "#9a6a42"
+   },
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "gummies",
+   "kind": "topping",
+   "name": "Gummies",
+   "look": {
+    "shape": "round",
+    "color": "#d1456b"
+   },
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "sprinkles",
+   "kind": "topping",
+   "name": "Sprinkles",
+   "look": {
+    "shape": "flake",
+    "color": "#4a7fd1"
+   },
+   "placeholder": true,
+   "g": "D"
+  }
+ ],
+ "id": "birdies",
+ "schema": 1
+}

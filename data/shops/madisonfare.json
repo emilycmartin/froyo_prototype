@@ -1,0 +1,69 @@
+{
+ "name": "Madison Fare",
+ "blurb": "Staff-built. Small about $8.50 with one topping; premium surcharge is inferred.",
+ "art": {
+  "style": "plain"
+ },
+ "pricing": {
+  "model": "bySize",
+  "grade": "D",
+  "verified": false,
+  "src": "S05",
+  "extraTopping": 2.0,
+  "sizes": [
+   {
+    "id": "s",
+    "name": "Small",
+    "price": 8.5,
+    "toppingsIncluded": 1
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "base",
+   "kind": "base",
+   "name": "Tart Greek yogurt",
+   "look": {
+    "shape": "round",
+    "color": "#f6f3ec"
+   }
+  },
+  {
+   "id": "pistachio-kataifi",
+   "kind": "topping",
+   "name": "Pistachio kataifi",
+   "look": {
+    "shape": "crumble",
+    "color": "#7f9f3a"
+   },
+   "premium": 6.5,
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "honey",
+   "kind": "topping",
+   "name": "Honey",
+   "look": {
+    "shape": "drip",
+    "color": "#e0a21a"
+   },
+   "placeholder": true,
+   "g": "D"
+  },
+  {
+   "id": "berries",
+   "kind": "topping",
+   "name": "Berries",
+   "look": {
+    "shape": "round",
+    "color": "#b3274b"
+   },
+   "placeholder": true,
+   "g": "D"
+  }
+ ],
+ "id": "madisonfare",
+ "schema": 1
+}
