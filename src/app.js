@@ -74,7 +74,6 @@ function start(){ladder();
  $("tPlain").onclick=function(){tab(false)};$("tData").onclick=function(){tab(true)};
  $("again").onclick=function(){$("g").value="";pick(shop.id)};
  ["touchend","click","pointerdown"].forEach(function(ev){document.addEventListener(ev,function(){Engine.ensure();$("unlock").classList.add("hide")},{passive:true})});
- $("tsound").onclick=function(){Engine.blip(Engine.BASE,Engine.BASE*2,true);$("astate").textContent="Audio: starting…";setTimeout(function(){$("astate").textContent="Audio: "+Engine.state()+(navigator.audioSession?" (session "+navigator.audioSession.type+")":"")},500)};
  window.addEventListener("hashchange",route);
  var saved=null;try{saved=JSON.parse(localStorage.getItem("froyo-cup-v1"))}catch(e){}
  if(saved&&DATA.shops[saved.shop]){pick(saved.shop,true);listen=!!saved.listen;$("listen").setAttribute("aria-pressed",listen);if(saved.size&&shop.pricing.sizes){sizeId=saved.size;sizeChips()}(saved.ids||[]).forEach(function(i){add(i,true)});logged=!!saved.done}else pick("mimis",true);
